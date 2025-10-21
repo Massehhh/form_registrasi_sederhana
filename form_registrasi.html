@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Form Registrasi</title>
+<style>
+  body {
+    font-family: Arial;
+    margin: 40px;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+  }
+  input {
+    width: 250px;
+    padding: 5px;
+  }
+  button {
+    margin-top: 15px;
+    padding: 5px 10px;
+  }
+  .pesan {
+    margin-top: 10px;
+    color: red;
+  }
+</style>
+</head>
+<body>
+
+<h2>Form Registrasi</h2>
+
+<form id="formReg">
+  <label>Nama Pengguna:</label>
+  <input type="text" id="nama">
+
+  <label>Email:</label>
+  <input type="text" id="email">
+
+  <label>Kata Sandi:</label>
+  <input type="password" id="pass">
+
+  <label>Konfirmasi Sandi:</label>
+  <input type="password" id="ulangPass">
+
+  <br>
+  <button type="submit">Daftar</button>
+  <div class="pesan" id="pesan"></div>
+</form>
+
+<script>
+  document.getElementById("formReg").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let nama = document.getElementById("nama").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let pass = document.getElementById("pass").value;
+    let ulang = document.getElementById("ulangPass").value;
+    let pesan = document.getElementById("pesan");
+
+    if (!nama || !email || !pass || !ulang) {
+      pesan.textContent = "Semua kolom harus diisi!";
+    } else if (pass !== ulang) {
+      pesan.textContent = "Kata sandi tidak cocok!";
+    } else if (pass.length < 8) {
+      pesan.textContent = "Kata sandi minimal 8 karakter!";
+    } else {
+      pesan.style.color = "green";
+      pesan.textContent = "Registrasi berhasil!";
+      document.getElementById("formReg").reset();
+    }
+  });
+</script>
+
+</body>
+</html>
